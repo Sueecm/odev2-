@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="uygulama.Views.BmiPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Vücut Kitle İndeksi"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="16">
+            <Label
+                Text="Vücut Kitle İndeksi"
+                Style="{StaticResource PageHeading}" />
+
+            <!-- Kilo ve Boy Seçim  -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Text="Kilonuz (KG):"
+                            Style="{StaticResource FieldLabel}" />
+                        <Label
+                            x:Name="WeightLabel"
+                            Grid.Column="1"
+                            Text="70 kg"
+                            FontAttributes="Bold"
+                            TextColor="#18181B" />
+                    </Grid>
+
+                    <Slider
+                        x:Name="WeightSlider"
+                        Minimum="30"
+                        Maximum="200"
+                        Value="70"
+                        MinimumTrackColor="#18181B"
+                        MaximumTrackColor="#D4D4D8"
+                        ThumbColor="#18181B"
+                        ValueChanged="VkiDegerGuncelleme" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Text="Boyunuz (cm):"
+                            Style="{StaticResource FieldLabel}" />
+                        <Label
+                            x:Name="HeightLabel"
+                            Grid.Column="1"
+                            Text="170 cm"
+                            FontAttributes="Bold"
+                            TextColor="#18181B" />
+                    </Grid>
+
+                    <Slider
+                        x:Name="HeightSlider"
+                        Minimum="120"
+                        Maximum="220"
+                        Value="170"
+                        MinimumTrackColor="#18181B"
+                        MaximumTrackColor="#D4D4D8"
+                        ThumbColor="#18181B"
+                        ValueChanged="VkiDegerGuncelleme" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Anlık VKİ Sonuç Kartı -->
+            <Border
+                Style="{StaticResource Card}"
+                BackgroundColor="#18181B">
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        Text="HESAPLANAN VKİ"
+                        FontSize="12"
+                        CharacterSpacing="1.2"
+                        TextColor="#A1A1AA" />
+
+                    <Label
+                        x:Name="BmiValueLabel"
+                        Text="24,22"
+                        FontSize="38"
+                        FontAttributes="Bold"
+                        TextColor="#FFFFFF" />
+
+                    <Label
+                        x:Name="BmiCategoryLabel"
+                        Text="Normal Kilolu"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#E4E4E7" />
+
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

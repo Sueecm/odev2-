@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="uygulama.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Ana Sayfa"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="18"
+            VerticalOptions="Center">
+
+            <!-- Profil Kartı -->
+            <Border Style="{StaticResource Card}" Padding="24">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+
+                    <!-- Öğrenci Profil Resmi -->
+                    <Border
+                        WidthRequest="150"
+                        HeightRequest="150"
+                        Stroke="#18181B"
+                        StrokeThickness="2"
+                        StrokeShape="RoundRectangle 75"
+                        HorizontalOptions="Center"
+                        BackgroundColor="#F4F4F5">
+                        <Image
+                            x:Name="ProfileImage"
+                            Source="profil.png"
+                            Aspect="AspectFill"
+                            WidthRequest="150"
+                            HeightRequest="150" />
+                    </Border>
+
+                    <!-- Öğrenci Adı ve Soyadı  -->
+                    <Label
+                        x:Name="StudentNameLabel"
+                        Text="Sueda Çam"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="#18181B"
+                        HorizontalTextAlignment="Center" />
+
+                    <!-- Üniversite ve Bölüm Bilgisi -->
+                    <Label
+                        Text="Bartın Üniversitesi&#10;Bilgisayar Mühendisliği"
+                        FontSize="15"
+                        TextColor="#52525B"
+                        HorizontalTextAlignment="Center" />
+
+
+                    <!-- Ders ve Ödev Bilgisi -->
+                    <Label
+                        Text="Görsel Programlama&#10;ÖDEV-2"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="#18181B"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

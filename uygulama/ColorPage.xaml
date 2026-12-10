@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="uygulama.Views.ColorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Renk Seçici"
+    BackgroundColor="#787878">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12,12" Spacing="16">
+            <VerticalStackLayout Spacing="10">
+                <!-- Kırmızı Slider -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                            Text="Kırmızı (Red):"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#DC2626" />
+                    <Label
+                            x:Name="RedValueLabel"
+                            Grid.Column="1"
+                            Text="120"
+                            FontAttributes="Bold"
+                            TextColor="#DC2626" />
+                </Grid>
+                <Slider
+                        x:Name="RedSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="120"
+                        MinimumTrackColor="#DC2626"
+                        MaximumTrackColor="#FECACA"
+                        ThumbColor="#DC2626"
+                        ValueChanged="RenkDegisikligi" />
+
+                <!-- Yeşil Slider -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                            Text="Yeşil (Green):"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#16A34A" />
+                    <Label
+                            x:Name="GreenValueLabel"
+                            Grid.Column="1"
+                            Text="120"
+                            FontAttributes="Bold"
+                            TextColor="#16A34A" />
+                </Grid>
+                <Slider
+                        x:Name="GreenSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="120"
+                        MinimumTrackColor="#16A34A"
+                        MaximumTrackColor="#BBF7D0"
+                        ThumbColor="#16A34A"
+                        ValueChanged="RenkDegisikligi" />
+
+                <!-- Mavi Slider -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                            Text="Mavi (Blue):"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#2563EB" />
+                    <Label
+                            x:Name="BlueValueLabel"
+                            Grid.Column="1"
+                            Text="120"
+                            FontAttributes="Bold"
+                            TextColor="#2563EB" />
+                </Grid>
+                <Slider
+                        x:Name="BlueSlider"
+                        Minimum="0"
+                        Maximum="255"
+                        Value="120"
+                        MinimumTrackColor="#2563EB"
+                        MaximumTrackColor="#BFDBFE"
+                        ThumbColor="#2563EB"
+                        ValueChanged="RenkDegisikligi" />
+
+                <!-- Renk Kodu (#RRGGBB) ve Kopyala Butonu -->
+                <Grid
+                        x:Name="HexCodePanel"
+                        ColumnDefinitions="*,Auto"
+                        BackgroundColor="#787878"
+                        Padding="12,8">
+                    <Label
+                            x:Name="HexLabel"
+                            Text="#787878"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"
+                            TextColor="#18181B" />
+
+                    <Button
+                            Grid.Column="1"
+                            Text="Kopyala"
+                            Padding="16,8"
+                            BackgroundColor="#3F3F46"
+                            TextColor="#FFFFFF"
+                            Clicked="RenkKoduKopyalama" />
+                </Grid>
+
+                <!-- Rastgele Renk Butonu -->
+                <Button
+                        Text="Rastgele Renk"
+                        BackgroundColor="#18181B"
+                        TextColor="#FFFFFF"
+                        Clicked="RandomRenk" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

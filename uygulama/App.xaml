@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="uygulama.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Siyah - Beyaz - Gri Monokrom Renk Paleti -->
+            <Color x:Key="PrimaryBlack">#18181B</Color>
+            <Color x:Key="SecondaryGray">#3F3F46</Color>
+            <Color x:Key="MutedGray">#71717A</Color>
+            <Color x:Key="BorderGray">#D4D4D8</Color>
+            <Color x:Key="SoftGray">#F4F4F5</Color>
+            <Color x:Key="PageBackground">#F5F5F5</Color>
+            <Color x:Key="CardWhite">#FFFFFF</Color>
+            
+            <!-- Genel Buton Stili -->
+            <Style x:Key="BaseButtonStyle" TargetType="Button">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Margin" Value="3" />
+                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryBlack}" />
+                <Setter Property="TextColor" Value="{StaticResource CardWhite}" />
+            </Style>
+            <Style TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}" />
+
+            <!-- Kart Stili -->
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource CardWhite}" />
+                <Setter Property="Stroke" Value="{StaticResource BorderGray}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+                <Setter Property="Padding" Value="16" />
+            </Style>
+
+            <!-- Metin Stilleri -->
+            <Style x:Key="PageHeading" TargetType="Label">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryBlack}" />
+            </Style>
+            <Style x:Key="HelperText" TargetType="Label">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="TextColor" Value="{StaticResource MutedGray}" />
+            </Style>
+            <Style x:Key="FieldLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryBlack}" />
+            </Style>
+
+            <!-- Giriş ve Seçim Kontrolleri -->
+            <Style TargetType="Entry">
+                <Setter Property="BackgroundColor" Value="{StaticResource SoftGray}" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryBlack}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource MutedGray}" />
+            </Style>
+            <Style TargetType="Picker">
+                <Setter Property="BackgroundColor" Value="{StaticResource SoftGray}" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryBlack}" />
+                <Setter Property="TitleColor" Value="{StaticResource MutedGray}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

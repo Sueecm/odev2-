@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="uygulama.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:uygulama"
+    xmlns:views="clr-namespace:uygulama.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="#18181B"
+    Shell.ForegroundColor="#FFFFFF"
+    Shell.TitleColor="#FFFFFF"
+    Shell.FlyoutBackgroundColor="#FFFFFF"
+    Title="Ödev 2">
+    <!-- Sayfalar menüde sıralanır ilk öğe uygulama açıldığında gösterilir. -->
+    <FlyoutItem Title="Ana Sayfa" Route="homeItem">
+        <ShellContent
+            Route="home"
+            ContentTemplate="{DataTemplate pages:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kredi Hesaplama" Route="creditItem">
+        <ShellContent
+            Route="credit"
+            ContentTemplate="{DataTemplate views:CreditPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Vücut Kitle İndeksi" Route="bmiItem">
+        <ShellContent
+            Route="bmi"
+            ContentTemplate="{DataTemplate views:BmiPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Renk Seçici" Route="colorItem">
+        <ShellContent
+            Route="color"
+            ContentTemplate="{DataTemplate views:ColorPage}" />
+    </FlyoutItem>
+</Shell>

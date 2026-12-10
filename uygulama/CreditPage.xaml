@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="uygulama.Views.CreditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Kredi Hesaplama"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Kredi formu ve hesaplama sonucu-->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="22" Spacing="14">
+                <Label
+                    Text="Kredi Hesaplama"
+                    Style="{StaticResource PageHeading}" />
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label
+                            Text="Kredi Türü"
+                            Style="{StaticResource FieldLabel}" />
+
+                        <Picker
+                            x:Name="CreditTypePicker"
+                            Title="Kredi türünü seçiniz">
+                            <Picker.Items>
+                                <x:String>İhtiyaç Kredisi</x:String>
+                                <x:String>Konut Kredisi</x:String>
+                                <x:String>Taşıt Kredisi</x:String>
+                                <x:String>Ticari Kredi</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <!-- Kredi Tutarı Kutusu -->
+                        <Label
+                            Text="Kredi Tutarı (TL)"
+                            Style="{StaticResource FieldLabel}" />
+
+                        <Entry
+                            x:Name="AmountEntry"
+                            Placeholder="Tutarı giriniz" />
+
+                        <!-- Yıllık Faiz Oranı Kutusu -->
+                        <Label
+                            Text="Faiz Oranı (%)"
+                            Style="{StaticResource FieldLabel}" />
+
+                        <Entry
+                            x:Name="RateEntry"
+                            Placeholder="Faiz oranını giriniz" />
+
+                        <!-- Vade bilgisini ve seçilen ay sayısını yan yana gösterir -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                Text="Vade (Ay)"
+                                Style="{StaticResource FieldLabel}" />
+                            <Label
+                                x:Name="TermLabel"
+                                Grid.Column="1"
+                                Text="12 Ay"
+                                FontAttributes="Bold"
+                                TextColor="#18181B" />
+                        </Grid>
+                        <!-- Kullanıcının 1 ile 120 ay arasında vade seçmesini sağlar -->
+
+                        <Slider
+                            x:Name="TermSlider"
+                            Minimum="1"
+                            Maximum="120"
+                            Value="12"
+                            MinimumTrackColor="#18181B"
+                            MaximumTrackColor="#D4D4D8"
+                            ThumbColor="#18181B"
+                            ValueChanged="AyGuncelleme" />
+
+                        <Button
+                            Text="Hesapla"
+                            Clicked="KrediHesaplama" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- SONUÇ KARTI -->
+                <Border
+                    x:Name="ResultCard"
+                    Style="{StaticResource Card}"
+                    IsVisible="False">
+                    <VerticalStackLayout Spacing="8">
+                        <!-- Hesaplama sonuçlarının başlığı -->
+                        <Label
+                            x:Name="ResultTitle"
+                            Text="Ödeme Planı"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#18181B" />
+
+                        <!-- Vergi ve ek maliyet bilgilerini göstermek için kullanılır -->
+                        <Label
+                            x:Name="TaxInfoLabel"
+                            Text=""
+                            FontSize="12"
+                            TextColor="#52525B" />
+
+                        <BoxView HeightRequest="1" BackgroundColor="#E4E4E7" />
+
+                        <!-- Kredi hesaplama sonuçlarını satırlar halinde gösterir -->
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            RowDefinitions="Auto,Auto,Auto"
+                            RowSpacing="8">
+
+                            <!-- Aylık taksit tutarı -->
+                            <Label
+                                Text="Aylık Taksit:"
+                                TextColor="#52525B" />
+
+                            <Label
+                                x:Name="MonthlyPaymentLabel"
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                TextColor="#18181B" />
+
+                            <!-- Toplam geri ödeme tutarı -->
+                            <Label
+                                Grid.Row="1"
+                                Text="Toplam Ödeme:"
+                                TextColor="#52525B" />
+
+                            <Label
+                                x:Name="TotalPaymentLabel"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                TextColor="#18181B" />
+
+                            <!-- Kredi boyunca ödenecek toplam faiz -->
+                            <Label
+                                Grid.Row="2"
+                                Text="Toplam Faiz:"
+                                TextColor="#52525B" />
+
+                            <Label
+                                x:Name="TotalInterestLabel"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                TextColor="#18181B" />
+
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
